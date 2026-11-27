@@ -9,7 +9,7 @@
   <title>随机 SUIJI | 每一次，都是新的可能</title>
   <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js" integrity="sha384-Htz1SE4Sl5aitpvFgr2j0sfsGUIuSXI6t8hEyrlQ93zflEF3a29bH2AvkUROUw7J" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="./config.js"></script>
-  <link rel="stylesheet" href="./app.css" />
+  <link rel="stylesheet" href="./app.css?v=20261127b" />
 </head>
 <body>
   <a class="skip-link" href="#mint">跳转到随机铸造</a>
@@ -92,15 +92,16 @@
         <div class="invite-divider"><span>INVITE & EARN</span></div>
         <div class="panel-heading"><h3>邀请返利</h3><span class="tag">BNB REWARDS</span></div>
         <p class="subtle-note">返利从 20% 生态费用中提取，随等级提升。首次发射后，可领取累计奖励。</p>
-        <div class="tier-ladder" aria-label="邀请档位与返利比例">
-          <div class="tier-row tier-head"><span>档位</span><span>邀请数</span><span>返利</span></div>
-          <div class="tier-row"><span class="tier-name">BRONZE</span><span class="tier-req">0–2</span><b class="tier-rate">3%</b></div>
-          <div class="tier-row"><span class="tier-name">SILVER</span><span class="tier-req">3–5</span><b class="tier-rate">5%</b></div>
-          <div class="tier-row"><span class="tier-name">GOLD</span><span class="tier-req">6–9</span><b class="tier-rate">7%</b></div>
-          <div class="tier-row"><span class="tier-name">DIAMOND</span><span class="tier-req">10–14</span><b class="tier-rate">10%</b></div>
-          <div class="tier-row is-king"><span class="tier-name">KING</span><span class="tier-req">15+</span><b class="tier-rate">15%</b></div>
+        <div class="tier-ladder" aria-label="邀请档位、升级条件与返利比例">
+          <div class="tier-row tier-head"><span>档位 / 升级所需邀请</span><span>返利（生态费）</span></div>
+          <div class="tier-row"><span class="tier-who"><b>青铜</b><i>0–2 人</i></span><span class="tier-rate"><b>3%</b><i>铸币款 0.6%</i></span></div>
+          <div class="tier-row"><span class="tier-who"><b>白银</b><i>3–5 人</i></span><span class="tier-rate"><b>5%</b><i>铸币款 1%</i></span></div>
+          <div class="tier-row"><span class="tier-who"><b>黄金</b><i>6–9 人</i></span><span class="tier-rate"><b>7%</b><i>铸币款 1.4%</i></span></div>
+          <div class="tier-row"><span class="tier-who"><b>钻石</b><i>10–14 人</i></span><span class="tier-rate"><b>10%</b><i>铸币款 2%</i></span></div>
+          <div class="tier-row is-king"><span class="tier-who"><b>王者</b><i>15 人以上</i></span><span class="tier-rate"><b>15%</b><i>铸币款 3%</i></span></div>
         </div>
-        <p class="tier-footnote">按有效邀请人数自动升级，返利基数为 20% 生态费用。</p>
+        <p class="tier-footnote">返利按「20% 生态费用」的 3%–15% 计算，相当于铸币款的 0.6%–3%；邀请人数只统计成功 Mint 且完成绑定的好友，发射后可领取。</p>
+
         <button class="btn claim-btn full" id="claimRebateBtn" type="button">复制领取返利指令<span>↗</span></button>
         <button class="btn claim-btn full" id="claimPresaleRefundBtn" type="button">复制失败退款指令<span>↗</span></button>
       </aside>
