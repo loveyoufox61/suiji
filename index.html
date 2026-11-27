@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f5ee" />
+  <meta name="description" content="随机 SUIJI：持有币安 Agent ID，体验 Chainlink VRF 驱动的公平随机铸造。" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://bsc-dataseed.bnbchain.org https://*.bnbchain.org; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'" />
+  <title>随机 SUIJI | 每一次，都是新的可能</title>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js" integrity="sha384-Htz1SE4Sl5aitpvFgr2j0sfsGUIuSXI6t8hEyrlQ93zflEF3a29bH2AvkUROUw7J" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="./config.js"></script>
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mint">跳转到随机铸造</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar shell">
+    <a class="brand" href="#" aria-label="随机 SUIJI 首页">
+      <span class="brand-mark" aria-hidden="true">随<span></span></span>
+      <span class="brand-copy"><span class="brand-name">随机<span class="brand-slash">/</span>SUIJI</span><span class="brand-caption">EMBRACE THE UNEXPECTED</span></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#how">铸造指南</a><a href="#invite">邀请计划</a><a href="#rules">项目规则</a>
+    </nav>
+    <div class="top-actions">
+      <span class="network"><i></i>BNB CHAIN</span>
+      <button class="icon-btn" id="refreshBtn" type="button" aria-label="刷新链上数据" title="刷新链上数据"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 11.9-2"/></svg></button>
+      <button class="btn primary header-cta" id="connectBtn" type="button">开始 Mint<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" id="mint">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>AGENT ID EXCLUSIVE<span class="eyebrow-line"></span>CHAINLINK VRF</div>
+        <h1><span>把未知，</span><span class="hero-accent">铸成可能<span class="accent-dot">。</span><svg viewBox="0 0 330 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C80 2 225 4 327 7"/></svg></span></h1>
+        <p class="lead">每一次铸造，都是一次与未知的相遇。<br>持有币安 Agent ID，让可验证的随机，为你揭晓下一枚 SUIJI。</p>
+        <div class="sale-countdown" role="timer" aria-label="距离开售倒计时">
+          <div class="countdown-heading"><span class="countdown-status"><i aria-hidden="true"></i><span id="countdownLabel">距离开售</span><small>LAUNCH TIMER</small></span><span id="countdownDate">11月27日 14:00（北京时间）</span></div>
+          <div class="countdown-values" aria-live="off"><span><b id="countdownHours">00</b><small>时</small></span><i>:</i><span><b id="countdownMinutes">00</b><small>分</small></span><i>:</i><span><b id="countdownSeconds">00</b><small>秒</small></span></div>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric"><strong id="heroPrice">0.0015<span>BNB 起</span></strong><span>实时铸造价 · 随销量递增</span></div>
+          <div class="hero-metric"><strong>05<span>档</span></strong><span>随机盲盒掉落</span></div>
+          <div class="hero-metric"><strong>10<span>次</span></strong><span>幸运值史诗保底</span></div>
+        </div>
+        <div class="hero-proof"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><p class="hero-note" id="deploymentNote">由 Chainlink VRF 提供可验证随机数。无需连接网页钱包，通过币安 Agentic Wallet 安全执行。</p></div>
+      </div>
+      <div class="mint-stage">
+        <div class="stage-scribble" aria-hidden="true"><span>NO PREDICTION.</span><span>JUST POSSIBILITY.</span><svg viewBox="0 0 90 50" fill="none"><path d="M3 9c26-10 53 4 67 29m-15-1 16 3 1-16"/></svg></div>
+        <section class="panel mint-panel" aria-labelledby="mintTitle">
+          <div class="terminal-top"><span><i></i><i></i><i></i></span><span>SUIJI / MINT TERMINAL</span><span>01</span></div>
+          <div class="mint-panel-body">
+            <div class="panel-heading"><div><span class="panel-kicker">YOUR NEXT CHAPTER</span><h2 id="mintTitle">开启随机铸造</h2></div><span class="random-glyph" aria-hidden="true">✳</span></div>
+            <label class="field-label" for="inviteIdInput">你的 Agent ID 名字</label>
+            <div class="input-wrap"><span class="input-prefix" aria-hidden="true">@</span><input class="input" id="inviteIdInput" placeholder="输入名字" autocomplete="off" /><span class="input-suffix">AGENT ID</span></div>
+            <p class="field-hint" id="walletText">输入名字，自动生成专属链上 Mint 指令。</p>
+            <div class="quota-row"><div class="mini-stat"><span>剩余额度</span><b id="quotaText">--</b></div><div class="mini-stat"><span>幸运值 / 10</span><b id="luckyText">--</b></div></div>
+            <div class="qty-heading">选择盲盒数量<span>每批共享一次 VRF</span></div>
+            <div class="quick-buy" id="quickBuy"><button type="button" class="btn" data-qty="1"><span>01</span> 次</button><button type="button" class="btn" data-qty="5"><span>05</span> 连抽</button><button type="button" class="btn" data-qty="10"><span>10</span> 连抽</button><button type="button" class="btn" data-qty="20"><span>20</span> 连抽</button></div>
+            <div class="mint-summary"><div><span>预计本批费用</span><strong id="mintCostText">读取链上报价中…</strong></div><div class="chance"><span>1 次</span>VRF 回调</div></div>
+            <button class="btn primary full mint-submit" id="mintBtn" type="button">复制 AI 铸造指令 ↗</button>
+            <p class="mint-footnote"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4" y="7" width="8" height="7" rx="2"/><path d="M6 7V5a2 2 0 0 1 4 0v2"/></svg>复制至币安 Agentic Wallet 执行 · 多付 BNB 自动退回</p>
+          </div>
+        </section>
+        <div class="mint-stage-note" aria-hidden="true"><span>VERIFIABLE RANDOMNESS</span><i></i><span>BUILT ON BNB CHAIN</span></div>
+      </div>
+    </section>
+    <section class="launch-strip" aria-label="链上发行状态">
+      <div class="status-intro"><span class="section-index">LIVE / ON-CHAIN</span><h2>随机，正在发生。</h2></div>
+      <div class="status-item"><div class="strip-label">发行状态<span>01</span></div><div class="strip-value lime" id="launchState">预铸阶段</div><div class="strip-detail" id="launchStateSub">达到安全资金后按预售截止时间开池</div></div>
+      <div class="status-item"><div class="strip-label">铸造进度<span id="progressPercent">0.00%</span></div><div class="strip-value" id="progressDetail">0 / 9000万</div><div class="progress"><i id="progressBar"></i></div><div class="strip-detail">可铸造 <span id="remainingSupply">--</span> SUIJI · 已释放 <span id="minted">0</span></div></div>
+      <div class="status-item"><div class="strip-label">待加池资金<span>03</span></div><div class="strip-value" id="launchPoolText">-- BNB</div><div class="strip-detail">80% Mint 收入用于自动加池</div><div class="progress launch"><i id="launchProgressBar"></i></div></div>
+    </section>
+    <span id="totalSupply" hidden>100000000</span><span id="mintedSub" hidden></span>
+    <section class="workspace">
+      <div class="how-section" id="how">
+        <div class="section-heading"><span class="section-index">HOW IT WORKS / 玩法指南</span><h2 class="section-title">简单参与，<br>让随机自然发生。</h2><p class="section-lead">每一步都在链上执行。无需复杂操作，<br>把结果交给可验证的随机。</p></div>
+        <div class="rules">
+          <article class="rule"><div class="rule-num">01</div><div><h3>持有 Agent ID<span class="rule-label">身份凭证</span></h3><p>每个 Agent ID 初始拥有 20 次额度。幸运值与邀请关系都绑定 ID，不随钱包转移重置。</p></div><span class="rule-icon" aria-hidden="true">↗</span></article>
+          <article class="rule"><div class="rule-num">02</div><div><h3>开启五档随机盲盒<span class="rule-label">VRF 驱动</span></h3><p>普通至暴击五档掉落，1—100,000 SUIJI。最多二十连抽，一次回调揭晓全部结果。</p></div><span class="rule-icon" aria-hidden="true">↗</span></article>
+          <article class="rule"><div class="rule-num">03</div><div><h3>幸运返现，随机三成至八成<span class="rule-label">20% 概率</span></h3><p>每盒独立判定，中奖随机返还 30%–80% 铸造成本；加池资金按实际返还减少，生态收益与邀请分红照常结算。</p></div><span class="rule-icon" aria-hidden="true">↗</span></article>
+          <article class="rule"><div class="rule-num">04</div><div><h3>邀请好友，共享成长<span class="rule-label">+5 次额度</span></h3><p>通过邀请链接发起首次 Mint，成功后自动绑定并获得 +5 额度、1 点幸运值和首次稀有加成；取消或失败不保留奖励。</p></div><span class="rule-icon" aria-hidden="true">↗</span></article>
+        </div>
+      </div>
+      <aside class="panel invite-panel" id="invite">
+        <div class="invite-topline"><span>COMMUNITY / 001</span><span class="invite-spark" aria-hidden="true">✳</span></div>
+        <div class="panel-heading"><h3>邀请，让可能加倍。</h3><span class="tag">+5 / 人</span></div>
+        <p class="subtle-note">生成你的专属邀请链接。好友首次 Mint 自动绑定；你须先完成一次 Mint 激活。</p>
+        <div class="invite-actions"><button class="btn" id="genInviteBtn" type="button">生成链接</button><button class="btn primary" id="copyInviteBtn" type="button">复制邀请链接<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></button></div>
+        <div class="invite-result" id="inviteResultBox"><div class="invite-result-label">你的邀请链接</div><div class="invite-url" id="inviteUrlText"></div></div>
+        <div class="invite-divider"><span>INVITE & EARN</span></div>
+        <div class="panel-heading"><h3>邀请返利</h3><span class="tag">BNB REWARDS</span></div>
+        <p class="subtle-note">返利从 20% 生态费用中提取，随等级提升。首次发射后，可领取累计奖励。</p>
+        <button class="btn claim-btn full" id="claimRebateBtn" type="button">复制领取返利指令<span>↗</span></button>
+        <button class="btn claim-btn full" id="claimPresaleRefundBtn" type="button">复制失败退款指令<span>↗</span></button>
+      </aside>
+      <section class="panel leaderboard-panel" id="leaderboardCard"><div class="leaderboard-heading"><div><span class="section-index">COMMUNITY LEADERS</span><h3>邀请排行榜</h3></div><span class="leaderboard-hint" id="leaderboardHint">加载中...</span></div><div class="leaderboard-list" id="leaderboardList"><div class="empty-state"><span>✳</span>等待链上邀请记录。</div></div></section>
+    </section>
+    <details class="details" id="rules"><summary><span>探索随机背后的规则</span><span class="details-subtitle">完整规则、资金分配与风险说明</span><span class="details-toggle" aria-hidden="true">+</span></summary><div class="details-grid">
+      <div><span class="details-num">01</span><h4>盲盒概率与开池倒计时</h4><p>普通/稀有/史诗/传说/暴击概率为 45% / 30% / 18% / 6% / 1%，数量区间依次递增。最低开池资金约 4.916735 BNB，该门槛不保证随机掉落价值或卖出收入覆盖铸币款，不含 VRF、Gas 和滑点。达到门槛后等待统一的 24 小时预售截止；幸运回调或截止时间到达可开池。</p></div>
+      <div><span class="details-num">02</span><h4>随机返还与流动性</h4><p>每次 Mint 的 20% 用于生态运营，邀请返利从此部分提取；80% 留在合约用于加池。每盒另有 20% 概率随机返还其 30%–80% 铸造成本，返还从当前盒的留存资金扣减，生态收益与邀请分红照常结算。LP 默认永久锁定。</p></div>
+      <div><span class="details-num">03</span><h4>邀请与额度</h4><p>邀请人须先成功 Mint；受邀 Agent ID 首次请求登记邀请，成功后自动绑定。受邀人获得 +5 额度、1 点幸运值和首次稀有加成，每个 ID 只能绑定一次；取消或失败不保留奖励。返利比例：3% / 5% / 7% / 10% / 15%，对应不同邀请等级。</p></div>
+      <div><span class="details-num">04</span><h4>预售时间与失败退款</h4><p>2026-11-27 14:00（北京时间）开放预售，24 小时后停止 Mint；已获得正常开盘资格者可在截止时开池，否则进入失败退款。每个原铸币钱包领取本金×80%−已获随机返现（最低为零），代币回收且不可重复领取；未领取的邀请返利归平台。</p></div>
+      <div><span class="details-num">05</span><h4>交易税与路由</h4><p>通过支持 fee-on-transfer 的路由买卖时收取 2% 代币税，1% 用于生态运营、1% 销毁；普通钱包转账不收税。标准路由添加或移除流动性也可能产生代币税。</p></div>
+      <div><span class="details-num">06</span><h4>风险提示</h4><p>随机铸造的期望收益不等于发行价，池子深度与价格不保证退出价值。请理解概率玩法、流动性和智能合约风险，本页面不构成投资建议。</p></div>
+    </div></details>
+  </main>
+  <footer class="footer shell"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">随<span></span></span><span class="brand-name">随机 / SUIJI</span></a><div class="footer-contract" id="contractLine">合约地址：部署后自动写入</div><div class="footer-links"><a id="pancakeLink" href="#">PancakeSwap ↗</a><span>© 2026 SUIJI</span></div></footer>
+  <div class="prompt-modal" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptTitle"><div class="prompt-modal-card"><h3 id="promptTitle">复制 AI 执行指令</h3><div class="modal-description">文本已选中，请按 Ctrl+C（Mac 为 Cmd+C），然后粘贴给你的 Agentic Wallet。</div><textarea class="prompt-text" id="promptText" readonly></textarea><div class="modal-actions"><button class="btn" id="promptCloseBtn" type="button">关闭</button><button class="btn primary" id="promptSelectBtn" type="button">重新选中</button></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><div class="toast-inner" id="toastText"></div></div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const CONFIG = window.SUIJI_CONFIG || {};
+    const ZERO = "0x" + "0".repeat(40);
+    const ADDRESS_RE = /^0x[0-9a-fA-F]{40}$/;
+    const configuredToken = typeof CONFIG.TOKEN_ADDRESS === "string" ? CONFIG.TOKEN_ADDRESS : "";
+    const CONFIG_ERROR = configuredToken !== ZERO && !ADDRESS_RE.test(configuredToken)
+      ? "Token 合约地址配置无效，请重新运行 scripts/deploy.js 生成配置。"
+      : "";
+    const TOKEN = CONFIG_ERROR ? ZERO : configuredToken;
+    const RPC = CONFIG.BSC_RPC || "https://bsc-dataseed.bnbchain.org";
+    const AGENT_ID = CONFIG.AGENT_ID_REGISTRY || "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F";
+    const AGENT_NAME_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/;
+    const AGENT_OWNER_ABI = ["function ownerOf(uint256) view returns (address)"];
+    const TOKEN_ABI = [
+      "function name() view returns (string)",
+      "function symbol() view returns (string)",
+      "function totalSupply() view returns (uint256)",
+      "function balanceOf(address) view returns (uint256)",
+      "function remainingSupply() view returns (uint256)",
+      "function totalMinted() view returns (uint256)",
+      "function launched() view returns (bool)",
+      "function launchBnb() view returns (uint256)",
+      "function launchAt() view returns (uint64)",
+      "function liquidityPending() view returns (bool)",
+      "function PRESALE_START() view returns (uint64)",
+      "function PRESALE_REFUND_AT() view returns (uint64)",
+      "function refundsEnabled() view returns (bool)",
+      "function activateRefunds()",
+      "function claimPresaleRefund()",
+      "function launchFundedBnb() view returns (uint256)",
+      "function REFUND_CHANCE_BPS() view returns (uint256)",
+      "function EARLY_LAUNCH_BNB() view returns (uint256)",
+      "function LAUNCH_CHANCE_DENOMINATOR() view returns (uint256)",
+      "function maxMintAmount() view returns (uint256)",
+      "function remainingQuotaOf(uint256) view returns (uint256)",
+      "function luckyPoints(uint256) view returns (uint256)",
+      "function inviteCount(address) view returns (uint256)",
+      "function inviterOf(address) view returns (address)",
+      "function bindInviter(uint256,address)",
+      "function leaderboard(uint256,uint256) view returns (address[],uint256[])",
+      "function claimRebate()",
+      "function inviterCount() view returns (uint256)",
+      "function mint(uint256) payable returns (uint256)",
+      "function mintCost() view returns (uint256)",
+      "function currentMintPrice() view returns (uint256)",
+      "function mintBatchCost(uint8) view returns (uint256)",
+      "function mintBatchCostAtGasPrice(uint8,uint256) view returns (uint256)",
+      "function pendingMintId(address) view returns (uint256)",
+      "function availableSupply() view returns (uint256)",
+      "function cancelPendingMint()",
+      "event MintRequested(address indexed minter,uint256 indexed requestId,uint256 vrfPrice,uint256 reservedAmount,uint256 agentId)"
+    ];
+
+
+    function fmtUnits(v, decimals = 18) {
+      if (!v) return "0";
+      return ethers.utils.formatUnits(v, decimals);
+    }
+    function shortNum(n) {
+      try {
+        const x = Number(n);
+        if (x >= 1e8) return (x / 1e8).toFixed(2) + "亿";
+        if (x >= 1e4) return (x / 1e4).toFixed(2) + "万";
+        return x.toLocaleString();
+      } catch { return String(n); }
+    }
+    function shortAddr(a) { return a ? a.slice(0, 6) + "..." + a.slice(-4) : ""; }
+    function siteBase() {
+      return location.origin && location.origin !== "null"
+        ? location.origin + location.pathname
+        : location.href.split(/[?#]/)[0];
+    }
+    let resolvedInvite = { ref: "", address: "" };
+    function buildInviteUrl(ref) {
+      const value = String(ref || "").trim();
+      if (!ADDRESS_RE.test(value) && !AGENT_NAME_RE.test(value)) return "";
+      return siteBase() + "?ref=" + encodeURIComponent(value) + "#mint";
+    }
+    function getInviteRef() {
+      const params = new URLSearchParams(location.search);
+      return (params.get("ref") || params.get("agentid") || params.get("inviter") || "").trim();
+    }
+    function getInviteAddress() {
+      const ref = getInviteRef();
+      if (ADDRESS_RE.test(ref)) return ref;
+      return resolvedInvite.ref && resolvedInvite.ref.toLowerCase() === ref.toLowerCase()
+        ? resolvedInvite.address
+        : "";
+    }
+    async function resolveAgentName(name) {
+      const clean = String(name || "").trim();
+      if (!AGENT_NAME_RE.test(clean)) return "";
+      const registry = new ethers.Contract(AGENT_ID, AGENT_OWNER_ABI, readProvider());
+      const candidates = clean === clean.toLowerCase() ? [clean] : [clean, clean.toLowerCase()];
+      for (const candidate of candidates) {
+        try {
+          const tokenId = ethers.BigNumber.from(ethers.utils.keccak256(ethers.utils.toUtf8Bytes(candidate)));
+          const owner = await registry.ownerOf(tokenId);
+          if (ethers.utils.isAddress(owner) && owner !== ethers.constants.AddressZero) return owner;
+        } catch (e) { /* try next candidate */ }
+      }
+      return "";
+    }
+    async function ensureInviteResolved() {
+      const ref = getInviteRef();
+      if (!ref) return "";
+      if (ADDRESS_RE.test(ref)) return ref;
+      if (resolvedInvite.ref && resolvedInvite.ref.toLowerCase() === ref.toLowerCase() && resolvedInvite.address) {
+        return resolvedInvite.address;
+      }
+      const address = await resolveAgentName(ref);
+      if (address) resolvedInvite = { ref, address };
+      return address;
+    }
+    function toast(msg) {
+      $("toastText").textContent = msg;
+      $("toast").classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => $("toast").classList.remove("show"), 3200);
+    }
+    let mintQty = 1;
+    let suggestedMintCost = null;
+    let mintQuoteVersion = 0;
+    let mintOpen = false;
+
+    function setMintQty(qty) {
+      mintQty = Math.max(1, Math.min(20, Number(qty) || 1));
+      mintQuoteVersion += 1;
+      suggestedMintCost = null;
+      setMintCostText("正在估算本批费用...");
+      document.querySelectorAll("#quickBuy .btn").forEach((b) => {
+        const selected = Number(b.dataset.qty) === mintQty;
+        b.classList.toggle("active", selected);
+        b.setAttribute("aria-pressed", String(selected));
+      });
+      setButtonState();
+    }
+
+    function setButtonState() {
+      $("connectBtn").innerHTML = "开始 Mint<svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 15 15 5M5 5h10v10\"/></svg>";
+      $("mintBtn").disabled = !mintOpen;
+      $("mintBtn").textContent = mintQty > 1 ? "复制 " + mintQty + " 次铸造指令 ↗" : "复制 AI 铸造指令 ↗";
+      updateMintQuote();
+    }
+
+    function agentIdFromName(name) {
+      const clean = String(name || "").trim();
+      if (!AGENT_NAME_RE.test(clean)) return "";
+      return ethers.BigNumber.from(ethers.utils.keccak256(ethers.utils.toUtf8Bytes(clean))).toString();
+    }
+    function getMyAgentId() {
+      return agentIdFromName($("inviteIdInput").value);
+    }
+
+    function buildPrompt(inviterAddress = getInviteAddress(), agentId = getMyAgentId()) {
+      if (TOKEN === ZERO) {
+        return "合约尚未部署，部署后请从 frontend/config.js 获取合约地址。";
+      }
+      if (!agentId) {
+        return "请先填写你的 Agent 名字，页面会计算 Agent ID tokenId。";
+      }
+      const method = inviterAddress
+        ? (mintQty > 1 ? "mintBatchWithInviter(" + agentId + ", " + mintQty + ", " + inviterAddress + ")" : "mintWithInviter(" + agentId + ", " + inviterAddress + ")")
+        : (mintQty > 1 ? "mintBatch(" + agentId + ", " + mintQty + ")" : "mint(" + agentId + ")");
+      const inviteLine = inviterAddress
+        ? " 该请求仅适用于此 Agent ID 的首次 Mint，会自动绑定邀请人并获得 +5 额度、1 点幸运值和首次稀有加成；邀请人必须已经完成一次 Mint。若合约提示已绑定，请改用不带 inviter 的 mint/mintBatch。"
+        : "";
+      const countLine = "发起一次 " + method + " 请求，一次 VRF 回调会依次开出 " + mintQty + " 个盲盒";
+      const budgetLine = "本批发送不少于 mintBatchCost(" + mintQty + ") 的 BNB（含 " + mintQty + " 次 Mint 款和一次 VRF 费的 5 gwei 上限预算）" + (suggestedMintCost ? "；页面当前估算为 " + fmtUnits(suggestedMintCost) + " BNB，执行前以链上 mintBatchCost 为准" : "");
+      return "请使用币安 Agentic Wallet，在 BSC 主网调用合约 " + TOKEN + " 的 " + countLine + "。agentId=" + agentId + " 是你的 Agent ID tokenId（页面根据 Agent 名字计算），合约会校验 ownerOf(agentId) == 你的钱包。" + budgetLine + "。多余 BNB 会自动退回，VRF 费由调用者支付。请记录 MintRequested 的 requestId，等待 pendingMintId(你的地址) 变为 0 后，读取本笔回调交易中的 Drop 和 MintRefunded 事件，报告每抽稀有度、代币数量、30%–80% 随机返还、交易哈希和到账状态。超过 1 天未回调可调用 cancelPendingMint()，退全部 Mint 款。普通/稀有/史诗/传说/暴击概率为 45%/30%/18%/6%/1%；幸运值满 10 后下一抽至少史诗。每盒有 20% 概率随机返还 30%–80% 铸造成本，加池资金按实际返还减少，生态收益与邀请分红照常结算。达到安全资金后按统一预售截止时间开池，首次发射前 0.05% 幸运回调可提前开池；截止时间到达可调用 tryLaunch()。发射前代币不可转账或交易。" + inviteLine;
+    }
+    async function copyClaimPrompt() {
+      if (TOKEN === ZERO) { showManualCopy("合约尚未部署"); return; }
+      const text = "请使用币安 Agentic Wallet，在 BSC 主网调用合约 " + TOKEN + " 的 claimRebate()，领取我的邀请返利；完成后报告交易哈希。";
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (e) { /* fallback below */ }
+      if (copied) toast("领取返利提示词已复制"); else showManualCopy(text);
+    }
+    async function copyRefundPrompt() {
+      if (TOKEN === ZERO) { toast("合约尚未部署"); return; }
+      const text = "请使用币安 Agentic Wallet，在 BSC 主网调用合约 " + TOKEN + "。若尚未发射且已到 PRESALE_REFUND_AT()，先调用 activateRefunds()（若已开启可跳过），再调用 claimPresaleRefund()。退款金额为 mintPrincipal×80%−cashbackReceived（最低为零），成功后报告退款金额和交易哈希。";
+      try { await navigator.clipboard.writeText(text); toast("失败退款指令已复制"); }
+      catch { showManualCopy(text); }
+    }
+    function showManualCopy(text) {
+      $("promptText").value = text;
+      $("promptModal").style.display = "flex";
+      $("promptText").focus();
+      $("promptText").select();
+      $("promptText").setSelectionRange(0, text.length);
+      toast("请按 Ctrl+C（Mac 为 Cmd+C）复制选中的提示词");
+    }
+
+    async function copyPrompt() {
+      if (TOKEN === ZERO) { toast("合约尚未部署"); return; }
+      if (!mintOpen) { toast("当前不在可 Mint 阶段，请以链上状态为准"); return; }
+      const agentId = getMyAgentId();
+      if (!agentId) { toast("请先填写你的 Agent 名字（用于计算 Agent ID）"); $("inviteIdInput").focus(); return; }
+      let inviterAddress = getInviteAddress();
+      const ref = getInviteRef();
+      if (ref && !ADDRESS_RE.test(ref) && !inviterAddress) {
+        inviterAddress = await ensureInviteResolved();
+        if (!inviterAddress) { toast("无法解析邀请人 Agent 名字：" + ref); return; }
+      }
+      const text = buildPrompt(inviterAddress, agentId);
+      let copied = false;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (e) { /* fallback below */ }
+
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "0";
+          ta.style.width = "1px";
+          ta.style.height = "1px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) { copied = false; }
+      }
+
+      if (copied) {
+        toast("AI 提示词已复制，粘贴给你的 Agentic Wallet 即可");
+      } else {
+        showManualCopy(text);
+      }
+    }
+
+    function readProvider() { return new ethers.providers.JsonRpcProvider(RPC); }
+    function readToken() {
+      if (TOKEN === ZERO) return null;
+      return new ethers.Contract(TOKEN, TOKEN_ABI, readProvider());
+    }
+    function setMintCostText(text) {
+      const el = $("mintCostText");
+      if (el) el.textContent = text;
+    }
+    let latestGasPrice = null;
+    let fallbackBatchCost = null;
+    function updateMintQuote() {
+      const version = mintQuoteVersion;
+      const quantity = mintQty;
+      if (!latestGasPrice) {
+        setMintCostText(fallbackBatchCost ? fmtUnits(fallbackBatchCost) + " BNB（5 gwei 上限）" : "以 mintBatchCost(" + mintQty + ") 为准");
+        const token = readToken();
+        if (token) token.mintBatchCost(quantity).then(quote => {
+          if (version !== mintQuoteVersion) return;
+          fallbackBatchCost = quote;
+          suggestedMintCost = quote;
+          setMintCostText(fmtUnits(quote) + " BNB（5 gwei 上限）");
+        }).catch(() => {});
+        return;
+      }
+      const cap = ethers.BigNumber.from("5000000000");
+      if (latestGasPrice.gt(cap)) {
+        suggestedMintCost = null;
+        setMintCostText("当前 Gas 超过 5 gwei 上限，请等待");
+        return;
+      }
+      const token = readToken();
+      if (!token) return;
+      const buffered = latestGasPrice.mul(120).div(100);
+      token.mintBatchCostAtGasPrice(mintQty, buffered.gt(cap) ? cap : buffered).then(quote => {
+        if (version !== mintQuoteVersion) return;
+        suggestedMintCost = quote;
+        setMintCostText(fmtUnits(quote) + " BNB（本批估算）");
+      }).catch(() => setMintCostText("以 mintBatchCost(" + mintQty + ") 为准"));
+    }
+    function formatCountdown(seconds) {
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      return hours + "小时 " + minutes + "分";
+    }
+    let presaleStartTime = Date.parse("2026-11-27T14:00:00+08:00") / 1000;
+    let presaleRefundTime = presaleStartTime + 86400;
+    let launchStarted = false;
+    let launchTime = 0;
+    function updateCountdown() {
+      const now = Math.floor(Date.now() / 1000);
+      const beforeStart = now < presaleStartTime;
+      const target = beforeStart ? presaleStartTime : (launchStarted || !launchTime ? presaleRefundTime : launchTime);
+      $("countdownLabel").textContent = beforeStart ? "距离开售" : launchStarted ? "已开售" : "距离开池";
+      $("countdownDate").textContent = beforeStart
+        ? formatPresaleStart(presaleStartTime) + "（北京时间）"
+        : launchStarted ? "开放 Mint 与交易" : formatPresaleStart(target) + "（北京时间）";
+      const remaining = launchStarted ? 0 : Math.max(0, target - now);
+      $("countdownHours").textContent = String(Math.floor(remaining / 3600)).padStart(2, "0");
+      $("countdownMinutes").textContent = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+      $("countdownSeconds").textContent = String(remaining % 60).padStart(2, "0");
+    }
+    function formatPresaleStart(timestamp) {
+      return new Intl.DateTimeFormat("zh-CN", {
+        timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false,
+      }).format(new Date(timestamp * 1000));
+    }
+    async function refreshStats() {
+      try {
+        const token = await readToken();
+        if (!token) {
+          $("deploymentNote").textContent = "界面预览 · 合约尚未部署，Mint 与邀请操作将在部署后开放。";
+          return;
+        }
+        const [total, minted, launched, remaining, available, cost, poolBnb, launchAt, earlyLaunchBnb, liquidityPending, presaleStart, refundAt, refundsEnabled, livePrice] = await Promise.all([
+          token.totalSupply(), token.totalMinted(), token.launched(), token.remainingSupply(), token.availableSupply(),
+          token.mintCost().catch(() => null), token.launchBnb(), token.launchAt(), token.EARLY_LAUNCH_BNB(), token.liquidityPending(),
+          token.PRESALE_START(), token.PRESALE_REFUND_AT(), token.refundsEnabled(),
+          token.currentMintPrice().catch(() => null)
+        ]);
+        presaleStartTime = presaleStart.toNumber();
+        presaleRefundTime = refundAt.toNumber();
+        launchStarted = launched;
+        launchTime = launchAt.toNumber();
+        updateCountdown();
+        const totalNum = Number(fmtUnits(total));
+        const mintedNum = Number(fmtUnits(minted));
+        const remainingNum = Number(fmtUnits(remaining));
+        const availableNum = Number(fmtUnits(available));
+        const mintable = mintedNum + remainingNum;
+        const pct = mintable ? (mintedNum / mintable) * 100 : 0;
+        $("totalSupply").textContent = shortNum(totalNum);
+        $("minted").textContent = shortNum(mintedNum);
+        $("launchState").textContent = launched ? "已发射 · 可继续 Mint" : "预铸中 · 不可交易";
+        const now = Math.floor(Date.now() / 1000);
+        mintOpen = TOKEN !== ZERO && !refundsEnabled && (launched || now >= presaleStart.toNumber()) && (launched || now < refundAt.toNumber());
+        setButtonState();
+        if (!launched && now < presaleStart.toNumber()) {
+          $("launchState").textContent = "预售未开始";
+          $("launchStateSub").textContent = formatPresaleStart(presaleStart.toNumber()) + " 开放 · 倒计时 " + formatCountdown(presaleStart.toNumber() - now);
+        } else if (!launched && (refundsEnabled || now >= refundAt.toNumber())) {
+          $("launchState").textContent = "预售已结束 · 退款中";
+          $("launchStateSub").textContent = "退本金 80% 减去已获返现 · 调用 activateRefunds() 后领取";
+        } else if (launched) {
+          $("launchStateSub").textContent = "开放交易 · 后续随机补池";
+        } else if (liquidityPending) {
+          $("launchStateSub").textContent = "开池已就绪 · 可调用 tryLaunch()";
+        } else if (launchAt.gt(0)) {
+          const seconds = Math.max(0, launchAt.toNumber() - now);
+          $("launchStateSub").textContent = seconds > 0 ? "开池倒计时 " + formatCountdown(seconds) : "倒计时结束 · 可调用 tryLaunch()";
+        } else {
+          $("launchStateSub").textContent = "达到安全资金后按预售截止时间开池";
+        }
+        $("launchPoolText").textContent = "待加池资金 " + fmtUnits(poolBnb) + " BNB";
+        $("mintedSub").textContent = pct.toFixed(2) + "% of mintable";
+        $("progressBar").style.width = Math.min(100, pct) + "%";
+        $("progressPercent").textContent = Math.min(100, pct).toFixed(2) + "%";
+        $("progressDetail").textContent = shortNum(mintedNum) + " / " + shortNum(mintable) + " SUIJI";
+        $("remainingSupply").textContent = shortNum(availableNum);
+        if (livePrice) {
+          $("heroPrice").innerHTML = fmtUnits(livePrice) + "<span>BNB</span>";
+        }
+        $("launchProgressBar").style.width = (launched || earlyLaunchBnb.isZero() ? 100 : Math.min(100, Number(poolBnb.mul(10000).div(earlyLaunchBnb)) / 100)) + "%";
+        $("deploymentNote").textContent = "链上数据已连接 · Chainlink VRF 提供可验证随机数 · 每次 Mint 都有新的可能。";
+        try {
+          const gasPrice = await readProvider().getGasPrice();
+          const cap = ethers.BigNumber.from("5000000000");
+          latestGasPrice = gasPrice;
+          if (gasPrice.gt(cap)) {
+            suggestedMintCost = null;
+            setMintCostText("当前 Gas 超过 5 gwei 上限，请等待");
+          } else {
+            const buffered = gasPrice.mul(120).div(100);
+            const quote = await token.mintBatchCostAtGasPrice(mintQty, buffered.gt(cap) ? cap : buffered);
+            suggestedMintCost = quote;
+            setMintCostText(fmtUnits(quote) + " BNB（本批估算，Gas ≤ 5 gwei）");
+          }
+        } catch (e) {
+          latestGasPrice = null;
+          suggestedMintCost = cost;
+          fallbackBatchCost = await token.mintBatchCost(mintQty).catch(() => cost);
+          setMintCostText(fallbackBatchCost ? fmtUnits(fallbackBatchCost) + " BNB（5 gwei 上限）" : "以 mintBatchCost(" + mintQty + ") 为准");
+        }
+      } catch (e) {
+        console.warn(e);
+        if (TOKEN !== ZERO) $("deploymentNote").textContent = "链上数据暂时无法读取，请稍后刷新。请勿根据页面缓存数据执行交易。";
+      }
+    }
+
+
+
+    async function refreshMyAgent() {
+      const agentId = getMyAgentId();
+      if (!agentId || TOKEN === ZERO) {
+        $("quotaText").textContent = "--";
+        $("luckyText").textContent = "--";
+        return;
+      }
+      try {
+        const token = readToken();
+        const registry = new ethers.Contract(AGENT_ID, AGENT_OWNER_ABI, readProvider());
+        const owner = await registry.ownerOf(agentId);
+        const [quota, lucky] = await Promise.all([token.remainingQuotaOf(agentId), token.luckyPoints(agentId)]);
+        $("quotaText").textContent = quota.toString() + " 次";
+        $("luckyText").textContent = lucky.toString() + " / 10";
+      } catch (e) {
+        $("quotaText").textContent = "--";
+        $("luckyText").textContent = "--";
+      }
+    }
+    function closePrompt() { $("promptModal").style.display = "none"; }
+    $("promptCloseBtn").addEventListener("click", closePrompt);
+    $("promptSelectBtn").addEventListener("click", () => { $("promptText").focus(); $("promptText").select(); $("promptText").setSelectionRange(0, $("promptText").value.length); });
+    $("promptModal").addEventListener("click", (e) => { if (e.target === $("promptModal")) closePrompt(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePrompt(); });
+    function initInviteGenerator() {
+      const input = $("inviteIdInput");
+      const build = async () => {
+        const v = input.value.trim();
+        if (!v) { toast("请输入你的 Agent 名字"); input.focus(); return ""; }
+        if (!ADDRESS_RE.test(v) && !AGENT_NAME_RE.test(v)) { toast("Agent 名字只能包含字母、数字、点、- 或 _"); input.focus(); return ""; }
+        if (!ADDRESS_RE.test(v)) {
+          toast("正在链上解析 Agent 名字...");
+          const owner = await resolveAgentName(v);
+          if (!owner) { toast("没有找到 Agent 名字：" + v); input.focus(); return ""; }
+        }
+        const url = buildInviteUrl(v);
+        $("inviteUrlText").textContent = url;
+        $("inviteResultBox").style.display = "block";
+        return url;
+      };
+      $("genInviteBtn").addEventListener("click", build);
+      $("copyInviteBtn").addEventListener("click", async () => {
+        const url = await build();
+        if (!url) return;
+        try { await navigator.clipboard.writeText(url); toast("邀请链接已复制"); }
+        catch (e) { showManualCopy(url); }
+      });
+      try {
+        localStorage.removeItem("suji.inviteName");
+        localStorage.removeItem("suji.inviteAddress");
+      } catch (e) {}
+      input.value = "";
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); $("genInviteBtn").click(); }
+      });
+    }
+
+    document.querySelectorAll("#quickBuy .btn").forEach((b) => {
+      b.addEventListener("click", () => setMintQty(b.dataset.qty));
+    });
+
+    $("connectBtn").addEventListener("click", copyPrompt);
+    $("mintBtn").addEventListener("click", copyPrompt);
+    $("claimRebateBtn").addEventListener("click", copyClaimPrompt);
+    $("claimPresaleRefundBtn").addEventListener("click", copyRefundPrompt);
+
+
+    async function refreshLeaderboard() {
+      if (TOKEN === ZERO) { $("leaderboardHint").textContent = "部署合约后显示邀请排行榜"; return; }
+      try {
+        const token = readToken();
+        const [accounts, counts] = await token.leaderboard(0, 10);
+        const list = $("leaderboardList");
+        list.innerHTML = "";
+        if (!accounts.length) {
+          $("leaderboardHint").textContent = "暂无邀请记录";
+          return;
+        }
+        $("leaderboardHint").textContent = "按邀请人数排序（前 " + accounts.length + " 名）";
+        for (let i = 0; i < accounts.length; i++) {
+          const row = document.createElement("div");
+          row.className = "leader-row";
+          const label = document.createElement("span");
+          label.textContent = "#" + String(i + 1).padStart(2, "0") + " " + shortAddr(accounts[i]);
+          const count = document.createElement("b");
+          count.textContent = counts[i].toString() + " 人";
+          row.append(label, count);
+          list.appendChild(row);
+        }
+      } catch (e) { $("leaderboardHint").textContent = "排行榜读取失败"; console.warn(e); }
+    }
+
+    $("refreshBtn").addEventListener("click", async () => {
+      $("refreshBtn").classList.add("is-refreshing");
+      try { await Promise.all([refreshStats(), refreshLeaderboard(), refreshMyAgent()]); }
+      finally { setTimeout(() => $("refreshBtn").classList.remove("is-refreshing"), 500); }
+    });
+
+    $("contractLine").textContent = TOKEN === ZERO
+      ? "合约地址：部署后由 scripts/deploy.js 自动写入 frontend/config.js"
+      : "合约地址：" + TOKEN;
+    const pancakeLink = $("pancakeLink");
+    try {
+      const pancakeUrl = new URL(CONFIG.PANCAKE_PAIR_URL);
+      if (pancakeUrl.protocol !== "https:" || pancakeUrl.hostname !== "pancakeswap.finance") throw new Error("Unsupported swap URL");
+      pancakeLink.href = pancakeUrl.href;
+    } catch {
+      pancakeLink.removeAttribute("href");
+      pancakeLink.setAttribute("aria-disabled", "true");
+      pancakeLink.title = "部署合约后开放交易";
+    }
+    if (CONFIG_ERROR) $("deploymentNote").textContent = CONFIG_ERROR;
+    else if (TOKEN === ZERO) $("deploymentNote").textContent = "界面预览 · 合约尚未部署，Mint 与邀请操作将在部署后开放。";
+    initInviteGenerator();
+    $("inviteIdInput").addEventListener("change", refreshMyAgent);
+    $("inviteIdInput").addEventListener("blur", refreshMyAgent);
+    setMintQty(1);
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    refreshStats();
+    refreshLeaderboard();
+    refreshMyAgent();
+  </script>
+</body>
+</html>
