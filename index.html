@@ -284,16 +284,27 @@
       const method = inviterAddress
         ? (mintQty > 1 ? "mintBatchWithInviter(" + agentId + ", " + mintQty + ", " + inviterAddress + ")" : "mintWithInviter(" + agentId + ", " + inviterAddress + ")")
         : (mintQty > 1 ? "mintBatch(" + agentId + ", " + mintQty + ")" : "mint(" + agentId + ")");
+      const costFn = mintQty > 1 ? "mintBatchCost(" + mintQty + ")" : "mintCost()";
+      const agentHex = "0x" + ethers.BigNumber.from(agentId).toHexString().replace(/^0x/, "").padStart(64, "0");
       const inviteLine = inviterAddress
-        ? " 该请求仅适用于此 Agent ID 的首次 Mint，会自动绑定邀请人并获得 +5 额度、1 点幸运值和首次稀有加成；邀请人必须已经完成一次 Mint。若合约提示已绑定，请改用不带 inviter 的 mint/mintBatch。"
+        ? " 该请求仅适用于此 Agent ID 的首次 Mint：会自动绑定邀请人 " + inviterAddress + "，并给被邀请方 +5 额度和 1 点幸运值、首抽至少稀有；邀请人必须持有 Agent ID 且完成过至少一次 Mint，否则 revert InvalidInviter。若提示已绑定（AlreadyBound），请改用不带 inviter 的 mint/mintBatch。"
         : "";
-      const countLine = "发起一次 " + method + " 请求，一次 VRF 回调会依次开出 " + mintQty + " 个盲盒";
-      const budgetLine = "本批发送不少于 mintBatchCost(" + mintQty + ") 的 BNB（含 " + mintQty + " 次 Mint 款和一次 VRF 费的 5 gwei 上限预算）" + (suggestedMintCost ? "；页面当前估算为 " + fmtUnits(suggestedMintCost) + " BNB，执行前以链上 mintBatchCost 为准" : "");
-      return "请使用币安 Agentic Wallet，在 BSC 主网调用合约 " + TOKEN + " 的 " + countLine + "。agentId=" + agentId + " 是你的 Agent ID tokenId（页面根据 Agent 名字计算），合约会校验 ownerOf(agentId) == 你的钱包。" + budgetLine + "。多余 BNB 会自动退回，VRF 费由调用者支付。请记录 MintRequested 的 requestId，等待 pendingMintId(你的地址) 变为 0 后，读取本笔回调交易中的 Drop 和 MintRefunded 事件，报告每抽稀有度、代币数量、30%–80% 随机返还、交易哈希和到账状态。超过 1 天未回调可调用 cancelPendingMint()，退全部 Mint 款。普通/稀有/史诗/传说/暴击概率为 45%/30%/18%/6%/1%；幸运值满 10 后下一抽至少史诗。每盒有 20% 概率随机返还 30%–80% 铸造成本，加池资金按实际返还减少，生态收益与邀请分红照常结算。达到安全资金后按统一预售截止时间开池，首次发射前 0.05% 幸运回调可提前开池；截止时间到达可调用 tryLaunch()。发射前代币不可转账或交易。" + inviteLine;
+      const budget = suggestedMintCost ? "；页面当前估算约 " + fmtUnits(suggestedMintCost) + " BNB" : "";
+      return "请使用币安 Agentic Wallet，在 BSC 主网调用合约 " + TOKEN + " 的 " + method + "。"
+        + "agentId=" + agentId + "（同一值的十六进制写法 " + agentHex + "），是你的 Agent ID tokenId；合约会校验 ownerOf(agentId) == 你的钱包。"
+        + "本批发送不少于 " + costFn + " 的 BNB，包含 " + mintQty + " 次 Mint 款和一次 VRF 费（按 5 gwei 上限预算）" + budget + "；多余 BNB 自动退回，VRF 费不退。"
+        + "时间窗：预售 2026-11-27 14:00（UTC+8）开始，早于该时间调用会 revert PresaleNotStarted；2026-11-28 14:00 之后若仍未发射，只能走退款。"
+        + "额度：每个 Agent ID 初始 20 次，每成功邀请 1 人 +5 次，超限 revert MintLimitReached；同一钱包或同一 Agent ID 同时只能有 1 个待处理请求。"
+        + "执行后记录 MintRequested 的 requestId，等待 pendingMintId(你的地址) 归零，再读取回调交易里的 Drop 和 MintRefunded 事件，报告每抽的稀有度、代币数量、30%–80% 随机返还、交易哈希和到账状态。"
+        + "超过 1 天未回调可调用 cancelPendingMint()，退回全部 Mint 款（VRF 费不退）。"
+        + "概率：普通 45%、稀有 30%、史诗 18%、传说 6%、暴击 1%，数量区间 1–1,000 / 1,001–5,000 / 5,001–20,000 / 20,001–50,000 / 50,001–100,000。"
+        + "每抽独立有 20% 概率返还该抽铸币款的 30%–80%；连续 10 抽低于史诗后，下一抽必为史诗或以上。"
+        + "达到最低开池资金后按预售截止时间开池；0.05% 的幸运回调会把开池标记为就绪，随后任何人可调用 tryLaunch() 立即开池。发射前代币不可转账或交易。"
+        + inviteLine;
     }
     async function copyClaimPrompt() {
       if (TOKEN === ZERO) { showManualCopy("合约尚未部署"); return; }
-      const text = "请使用币安 Agentic Wallet，在 BSC 主网调用合约 " + TOKEN + " 的 claimRebate()，领取我的邀请返利；完成后报告交易哈希。";
+      const text = "请使用币安 Agentic Wallet，在 BSC 主网调用合约 " + TOKEN + " 的 claimRebate()，领取我的邀请返利。该函数要求代币已发射（launched() == true），未发射时调用会 revert TradingNotOpen；没有可领取金额时不会报错、也不会转账。完成后报告交易哈希和到账金额。";
       let copied = false;
       try {
         if (navigator.clipboard && window.isSecureContext) {
@@ -305,7 +316,7 @@
     }
     async function copyRefundPrompt() {
       if (TOKEN === ZERO) { toast("合约尚未部署"); return; }
-      const text = "请使用币安 Agentic Wallet，在 BSC 主网调用合约 " + TOKEN + "。若尚未发射且已到 PRESALE_REFUND_AT()，先调用 activateRefunds()（若已开启可跳过），再调用 claimPresaleRefund()。退款金额为 mintPrincipal×80%−cashbackReceived（最低为零），成功后报告退款金额和交易哈希。";
+      const text = "请使用币安 Agentic Wallet，在 BSC 主网调用合约 " + TOKEN + "。前提：已过退款时间 PRESALE_REFUND_AT() 且代币仍未发射。先查询 refundsEnabled()，若为 false 且所有待处理请求已结算，调用 activateRefunds()，再调用 claimPresaleRefund()。退款金额为 mintPrincipal×80% − 已收到的随机返还，最低为 0；VRF 费和 Gas 不退。成功后报告退款金额和交易哈希。";
       try { await navigator.clipboard.writeText(text); toast("失败退款指令已复制"); }
       catch { showManualCopy(text); }
     }
